@@ -12,9 +12,10 @@ Each language supports a range of different voices, and you can get the list of 
 
 1. Open the `smart-timer` project in VS Code, and ensure the virtual environment is loaded in the terminal.
 
-1. Import the `SpeechSynthesizer` from the `azure.cognitiveservices.speech` package by adding it to the existing imports:
+1. Add `SpeechSynthesizer` to the existing speech imports and import `escape` for the SSML text:
 
     ```python
+    from xml.sax.saxutils import escape
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
@@ -50,10 +51,12 @@ Each language supports a range of different voices, and you can get the list of 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
     ssml += f'<voice xml:lang=\'{language}\' name=\'{first_voice.short_name}\'>'
-    ssml += text
+    ssml += escape(text)
     ssml += '</voice>'
     ssml += '</speak>'
     ```
+
+    Escaping the text keeps characters such as `&` and `<` valid inside the SSML.
 
 1. Below this, stop the speech recognition, speak the SSML, then start the recognition again:
 
