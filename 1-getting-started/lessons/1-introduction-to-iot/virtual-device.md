@@ -103,6 +103,14 @@ Configure a Python virtual environment and install the Pip packages for CounterF
 
     > 💁 Your Python version may be different - as long as it's version 3.6 or higher you are good. If not, delete this folder, install a newer version of Python and try again.
 
+    Before installing packages, check which Python your terminal is using:
+
+    ```sh
+    python -c "import sys; print(sys.executable)"
+    ```
+
+    Look for the `.venv` folder inside `nightlight` in the path. If the path points somewhere else, activate `.venv` in this terminal and run the check again.
+
 1. Run the following commands to install the Pip packages for CounterFit. These packages include the main CounterFit app as well as shims for Grove hardware. These shims allow you to write code as if you were programming using physical sensors and actuators from the Grove ecosystem but connected to virtual IoT devices.
 
     ```sh
